@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <label for="nama">Nama Mahasiswa:</label><br>
+  <input type="text" id="nama" placeholder="Masukkan nama"><br><br>
+
+  <label for="nilai">Nilai (0 - 100):</label><br>
+  <input type="number" id="nilai" placeholder="Masukkan nilai"><br><br>
+
+  <button id="btnProses">Proses Nilai</button>
+
+  <p id="pesanError"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Nilai</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="tabelHasil"></tbody>
+  </table>
+
+  <script>
+    function tentukanStatus(nilai) {
+      if (nilai >= 60) {
+        return "Lulus";
+      } else {
+        return "Tidak Lulus";
+      }
+    }
+
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const btnProses = document.getElementById("btnProses");
+    const pesanError = document.getElementById("pesanError");
+    const tabelHasil = document.getElementById("tabelHasil");
+
+    function prosesPenilaian() {
+      const nama = inputNama.value.trim();
+      const nilaiRaw = inputNilai.value.trim();
+
+      pesanError.textContent = "";
+
+      if (nama === "") {
+        pesanError.textContent = "Pesan: Nama wajib diisi!";
+        return;
+      }
+
+      if (nilaiRaw === "") {
+        pesanError.textContent = "Pesan: Nilai wajib diisi!";
+        return;
+      }
+
+      const nilai = Number(nilaiRaw);
+
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        pesanError.textContent = "Pesan: Nilai harus berada pada rentang 0-100!";
+        return;
+      }
+
+      const status = tentukanStatus(nilai);
+
+      const baris = document.createElement("tr");
+
+      const kolomNama = document.createElement("td");
+      kolomNama.textContent = nama;
+
+      const kolomNilai = document.createElement("td");
+      kolomNilai.textContent = nilai;
+
+      const kolomStatus = document.createElement("td");
+      kolomStatus.textContent = status;
+
+      baris.appendChild(kolomNama);
+      baris.appendChild(kolomNilai);
+      baris.appendChild(kolomStatus);
+
+      tabelHasil.appendChild(baris);
+
+      inputNama.value = "";
+      inputNilai.value = "";
+      inputNama.focus();
+    }
+
+    btnProses.addEventListener("click", prosesPenilaian);
+  </script>
+
+</body>
+</html>
